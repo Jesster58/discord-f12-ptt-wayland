@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Discord F12 Push-to-Talk Forwarder
+Comment=Forward physical F12 from evdev to Xwayland Discord for global push-to-talk
+Exec=discord-ptt-forwarder
+Terminal=false
+X-GNOME-Autostart-enabled=true

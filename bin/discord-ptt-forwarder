@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+helper="$HOME/.local/src/wayland-push-to-talk-fix/push-to-talk"
+
+if [ ! -x "$helper" ]; then
+    printf '%s\n' "discord-ptt-forwarder: missing helper at $helper" >&2
+    printf '%s\n' "Run ./install.sh first." >&2
+    exit 1
+fi
+
+started=0
+for device in /dev/input/by-id/*event-kbd; do
+    [ -e "$device" ] || continue
+    "$helper" -k KEY_F12 -n F12 "$device" &
+    started=1
+done
+
+if [ "$started" -eq 0 ]; then
+    printf '%s\n' "discord-ptt-forwarder: no keyboard input devices found" >&2
+    exit 1
+fi
+
+wait
